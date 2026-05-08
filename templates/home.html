@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <h1>Welcome to Food Delivery</h1>
+
+    <p>User Authentication System</p>
+
+    {% if session.get("user") %}
+
+    <h3>Login Successful</h3>
+
+    <p>Session Active</p>
+
+    <a href="/auth/logout" class="btn-primary">
+        Logout
+    </a>
+
+    {% else %}
+
+    <a href="/auth/register" class="btn-primary">
+        Register
+    </a>
+
+    <br><br>
+
+    <a href="/auth/login" class="btn-primary">
+        Login
+    </a>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
