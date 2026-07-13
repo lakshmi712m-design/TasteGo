@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>{{ title }}</h1>
+  <p class="lead"><a href="{{ url_for('customer.dashboard') }}">← Back to Restaurants</a></p>
+</section>
+{% if cart['items'] %}
+<p class="lead"><strong>{{ cart.restaurant_name }}</strong></p>
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in cart['items'] %}
+      <tr>
+        <td>{{ item.item_name }}</td>
+        <td>{{ item.price }}</td>
+        <td>
+          <form method="post" action="{{ url_for('customer.cart_update') }}" class="inline-form" style="display:inline;">
+            <input type="hidden" name="menu_item_id" value="{{ item.menu_item_id }}">
+            <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="99" style="width:4rem;">
+            <button type="submit" class="btn btn-primary" style="margin-left:0.25rem;">Update</button>
+          </form>
+        </td>
+        <td>{{ "%.2f"|format(item.price * item.quantity) }}</td>
+        <td>
+          <form method="post" action="{{ url_for('customer.cart_remove') }}" class="inline-form">
+            <input type="hidden" name="menu_item_id" value="{{ item.menu_item_id }}">
+            <button type="submit" class="btn-link">Remove</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p><strong>Total: {{ "%.2f"|format(total) }}</strong></p>
+<form method="post" action="{{ url_for('customer.place_order') }}" id="place-order-form" class="inline-form">
+  <button type="submit" class="btn btn-primary">Place order</button>
+</form>
+{% else %}
+<p class="lead text-muted">Your cart is empty. <a href="{{ url_for('customer.dashboard') }}">Browse restaurants</a> to add items.</p>
+{% endif %}
+{% endblock %}

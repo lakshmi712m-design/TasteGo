@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>{{ title }}</h1>
+  <p class="lead"><a href="{{ url_for('customer.dashboard') }}">Back to Restaurants</a></p>
+</section>
+<div class="form-card profile-card">
+  <dl class="profile-dl">
+    <dt>Name</dt>
+    <dd>{{ user.name }}</dd>
+    <dt>Email</dt>
+    <dd>{{ user.email }}</dd>
+    <dt>Account created</dt>
+    <dd>{{ user.created_at or '—' }}</dd>
+  </dl>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="form-card">
+  <h1>{{ title }}</h1>
+  <p class="lead text-muted">Creates a user account so the delivery partner can log in. Email and password are required.</p>
+  <form method="post" action="{{ url_for('admin.delivery_partner_add') }}" novalidate>
+    <div class="form-group">
+      <label for="name">Name *</label>
+      <input type="text" id="name" name="name" value="{{ delivery_partner.name if delivery_partner else '' }}" required>
+    </div>
+    <div class="form-group">
+      <label for="email">Email *</label>
+      <input type="email" id="email" name="email" value="{{ delivery_partner.email if delivery_partner else '' }}" required autocomplete="email">
+    </div>
+    <div class="form-group">
+      <label for="password">Password *</label>
+      <input type="password" id="password" name="password" required autocomplete="new-password">
+    </div>
+    <div class="form-group">
+      <label for="confirm_password">Confirm password *</label>
+      <input type="password" id="confirm_password" name="confirm_password" required autocomplete="new-password">
+    </div>
+    <div class="form-group">
+      <label for="delivery_area">Delivery area *</label>
+      <input type="text" id="delivery_area" name="delivery_area" value="{{ delivery_partner.delivery_area if delivery_partner else '' }}" required>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Save</button>
+      <a href="{{ url_for('admin.delivery_partners_list') }}" class="btn btn-outline">Cancel</a>
+    </div>
+  </form>
+  <p class="form-footer"><a href="{{ url_for('admin.delivery_partners_list') }}">Back to Delivery Partners</a></p>
+</div>
+{% endblock %}

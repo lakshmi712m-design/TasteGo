@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>{{ title }}</h1>
+  <p class="lead">{{ restaurant.name }} — {{ restaurant.address or 'No address' }}</p>
+  <p class="lead text-muted">Status: {{ restaurant.status }}</p>
+</section>
+<ul class="admin-dashboard-links">
+  <li><a href="{{ url_for('restaurant.details') }}">View restaurant details</a></li>
+  <li><a href="{{ url_for('restaurant.menu_list') }}">View menu items</a></li>
+  <li><a href="{{ url_for('restaurant.orders_list') }}">View incoming orders</a></li>
+</ul>
+{% endblock %}

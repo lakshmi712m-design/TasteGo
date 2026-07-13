@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>{{ title }}</h1>
+  <p class="lead"><a href="{{ url_for('restaurant.dashboard') }}">Back to Dashboard</a></p>
+</section>
+{% for order in orders %}
+<div class="card" style="margin-bottom: 1.5rem; padding: 1rem;">
+  <p><strong>Order #{{ order.id }}</strong> — {{ order.customer_name or 'Customer' }} — <span class="badge badge-status">{{ order.status if order.status != 'pending' else 'Placed' }}</span> — {{ order.created_at }}</p>
+  <ul style="margin: 0.5rem 0 0 1rem;">
+    {% for item in order.line_items %}
+    <li>{{ item.item_name }} × {{ item.quantity }} — {{ item.price }}</li>
+    {% endfor %}
+  </ul>
+  {% if order.status not in ('Delivered', 'Cancelled') %}
+  <form method="post" action="{{ url_for('restaurant.order_update_status', order_id=order.id) }}" style="margin-top:0.75rem;">
+    {% if order.status == 'Preparing' %}
+      {% if delivery_partners %}
+    <label for="dp-{{ order.id }}">Assign delivery partner:</label>
+    <select name="delivery_partner_id" id="dp-{{ order.id }}" required>
+      <option value="">Select partner</option>
+      {% for dp in delivery_partners %}
+      <option value="{{ dp.id }}">{{ dp.name }}{% if dp.delivery_area %} ({{ dp.delivery_area }}){% endif %}</option>
+      {% endfor %}
+    </select>
+      {% else %}
+    <span class="text-muted">No active delivery partners. Add delivery partners in Admin to assign.</span>
+      {% endif %}
+    {% endif %}
+    <button type="submit" class="btn btn-primary" style="margin-left:0.5rem;">
+      {% if order.status == 'pending' or order.status == 'Placed' %}Mark as Preparing
+      {% elif order.status == 'Preparing' %}Mark Out for Delivery
+      {% elif order.status == 'Out for Delivery' %}Mark Delivered
+      {% else %}Update status{% endif %}
+    </button>
+  </form>
+  {% endif %}
+</div>
+{% else %}
+<p>No incoming orders.</p>
+{% endfor %}
+{% endblock %}

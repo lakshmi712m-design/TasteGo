@@ -1,13 +1,35 @@
-<nav class="navbar">
-
-    <div class="navbar-brand">
-        TasteGo
-    </div>
-
+<nav class="navbar" role="navigation">
+  <div class="navbar-inner">
+    <a href="{{ url_for('main.index') }}" class="navbar-brand">Food Delivery</a>
     <ul class="nav-links">
-        <li><a href="/">Home</a></li>
-        <li><a href="/restaurant">Restaurants</a></li>
-        <li><a href="/delivery">Delivery</a></li>
+      <li><a href="{{ url_for('main.index') }}">Home</a></li>
+      {% if session.get('user_id') %}
+        {% if session.get('role') == 'admin' %}
+          <li><a href="{{ url_for('admin.dashboard') }}">Dashboard</a></li>
+          <li><a href="{{ url_for('admin.users_list') }}">Users</a></li>
+          <li><a href="{{ url_for('admin.restaurants_list') }}">Restaurants</a></li>
+          <li><a href="{{ url_for('admin.delivery_partners_list') }}">Delivery Partners</a></li>
+        {% elif session.get('role') == 'restaurant_staff' %}
+          <li><a href="{{ url_for('restaurant.dashboard') }}">Dashboard</a></li>
+          <li><a href="{{ url_for('restaurant.menu_list') }}">Menu</a></li>
+          <li><a href="{{ url_for('restaurant.orders_list') }}">Orders</a></li>
+        {% elif session.get('role') == 'delivery_partner' %}
+          <li><a href="{{ url_for('main.delivery_dashboard') }}">Dashboard</a></li>
+          <li><a href="#">Assigned Deliveries</a></li>
+          <li><a href="#">Delivery Status</a></li>
+        {% elif session.get('role') == 'customer' %}
+          <li><a href="{{ url_for('customer.dashboard') }}">Dashboard</a></li>
+          <li><a href="{{ url_for('customer.dashboard') }}">Restaurants</a></li>
+          <li><a href="{{ url_for('customer.cart_view') }}">Cart</a></li>
+          <li><a href="{{ url_for('customer.orders_list') }}">Orders</a></li>
+          <li><a href="{{ url_for('customer.profile') }}">Profile</a></li>
+        {% endif %}
+        <li><span class="nav-user">{{ session.get('user_name', '') }}</span></li>
+        <li><a href="{{ url_for('auth.logout') }}">Logout</a></li>
+      {% else %}
+        <li><a href="{{ url_for('auth.login') }}">Login</a></li>
+        <li><a href="{{ url_for('auth.register') }}">Register</a></li>
+      {% endif %}
     </ul>
-
+  </div>
 </nav>

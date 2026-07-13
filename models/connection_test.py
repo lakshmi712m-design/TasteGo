@@ -1,7 +1,17 @@
-from extensions import db
+"""
+Test table model for database connectivity verification.
+Maps to the connection_test table defined in database/db_schema.sql.
+"""
+# Table name for raw SQL use
+TABLE_NAME = "connection_test"
 
-class ConnectionTest(db.Model):
-    __tablename__ = "connection_test"
 
-    id = db.Column(db.Integer, primary_key=True)
-    status = db.Column(db.String(50), nullable=False)
+def from_row(row):
+    """Build a simple dict from a connection_test row (id, name, created_at)."""
+    if row is None:
+        return None
+    return {
+        "id": row.get("id"),
+        "name": row.get("name"),
+        "created_at": str(row.get("created_at")) if row.get("created_at") else None,
+    }

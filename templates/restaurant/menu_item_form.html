@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="form-card">
+  <h1>{{ title }}</h1>
+  <form method="post" action="{{ url_for('restaurant.menu_item_edit', item_id=item.id) if item and item.get('id') else url_for('restaurant.menu_item_add') }}" novalidate>
+    <div class="form-group">
+      <label for="name">Item name *</label>
+      <input type="text" id="name" name="name" value="{{ item.name if item else '' }}" required>
+    </div>
+    <div class="form-group">
+      <label for="price">Price *</label>
+      <input type="number" id="price" name="price" step="0.01" min="0" value="{{ item.price if item and item.price is not none else '' }}" required>
+    </div>
+    <div class="form-group">
+      <label for="availability">Availability status *</label>
+      <select id="availability" name="availability" required>
+        <option value="">Select</option>
+        {% set av = item.get('availability') if item and item.get('availability') in ('available', 'unavailable') else ('available' if item and item.get('is_available') else 'unavailable' if item and item.get('is_available') == false else '') %}
+        <option value="available" {% if av == 'available' %}selected{% endif %}>Available</option>
+        <option value="unavailable" {% if av == 'unavailable' %}selected{% endif %}>Unavailable</option>
+      </select>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Save</button>
+      <a href="{{ url_for('restaurant.menu_list') }}" class="btn btn-outline">Cancel</a>
+    </div>
+  </form>
+  <p class="form-footer"><a href="{{ url_for('restaurant.menu_list') }}">Back to Menu</a></p>
+</div>
+{% endblock %}

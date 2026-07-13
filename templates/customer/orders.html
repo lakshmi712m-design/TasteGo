@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>{{ title }}</h1>
+  <p class="lead"><a href="{{ url_for('customer.dashboard') }}">← Back to Restaurants</a></p>
+  <p class="lead text-muted">
+    Filter:
+    <a href="{{ url_for('customer.orders_list', filter='all') }}" {% if filter_status == 'all' %}class="strong"{% endif %}>All</a> ·
+    <a href="{{ url_for('customer.orders_list', filter='active') }}" {% if filter_status == 'active' %}class="strong"{% endif %}>Active</a> ·
+    <a href="{{ url_for('customer.orders_list', filter='delivered') }}" {% if filter_status == 'delivered' %}class="strong"{% endif %}>Delivered</a> ·
+    <a href="{{ url_for('customer.orders_list', filter='cancelled') }}" {% if filter_status == 'cancelled' %}class="strong"{% endif %}>Cancelled</a>
+  </p>
+</section>
+{% for order in orders %}
+<div class="card" style="margin-bottom: 1.25rem; padding: 1rem;">
+  <p><strong>Order #{{ order.id }}</strong> — {{ order.restaurant_name or 'Restaurant' }} — <span class="badge badge-status">{{ order.status if order.status != 'pending' else 'Placed' }}</span> — {{ order.created_at }}</p>
+  <ul style="margin: 0.5rem 0 0 1rem;">
+    {% for item in order.line_items %}
+    <li>{{ item.item_name }} × {{ item.quantity }} — {{ item.price }}</li>
+    {% endfor %}
+  </ul>
+  <p style="margin-top: 0.75rem;"><a href="{{ url_for('customer.order_detail', order_id=order.id) }}" class="btn btn-primary">View details</a></p>
+</div>
+{% else %}
+<p class="lead text-muted">No orders match this filter. <a href="{{ url_for('customer.orders_list') }}">View all orders</a> or <a href="{{ url_for('customer.dashboard') }}">browse restaurants</a> to place an order.</p>
+{% endfor %}
+{% endblock %}

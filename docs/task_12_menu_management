@@ -1,0 +1,190 @@
+# Task 12 — Menu Management
+
+## Objective
+
+The objective of this task is to allow **restaurant staff to manage the menu items of their restaurant**. Menu management enables restaurants to create food items, set prices, update availability, and remove items that are no longer offered.
+
+This feature is essential for any food delivery platform because customers must be able to see an accurate and up-to-date list of food items available from each restaurant.
+
+Restaurant staff will be able to:
+
+- Create menu items
+- Set prices for items
+- Mark items as available or unavailable
+- Update menu item details
+- Delete menu items
+- View the list of menu items belonging to their restaurant
+
+---
+
+## Understanding Menu Management
+
+In an online food delivery system, each restaurant has its own **menu**. The menu contains the list of food items that customers can order.
+
+Menu management allows restaurant staff to control:
+
+- What food items are visible to customers
+- The price of each food item
+- Whether an item is currently available
+
+For example, if a dish is temporarily unavailable due to lack of ingredients, the restaurant staff can mark it as **unavailable** without deleting the item from the system.
+
+This helps maintain accurate menu information while avoiding unnecessary data removal.
+
+---
+
+## Menu Item Creation
+
+Restaurant staff should be able to create new menu items for their restaurant.
+
+When creating a menu item, the following information should be collected:
+
+- Item name
+- Price
+- Availability status
+
+The system should automatically associate the menu item with the **restaurant of the logged-in restaurant staff member**.
+
+Before saving the item, the system should validate that:
+
+- The item name is provided
+- The price is provided
+- The price is a valid numeric value
+
+Once validation succeeds, the menu item should be stored in the database.
+
+---
+
+## Menu Listing Page
+
+Restaurant staff should be able to view a list of all menu items belonging to their restaurant.
+
+The menu listing page should display key information such as:
+
+- Item name
+- Price
+- Availability status
+
+This page acts as the **primary menu management screen**, where restaurant staff can:
+
+- View existing menu items
+- Edit item details
+- Delete items
+- Quickly check item availability
+
+The listing page should only display menu items belonging to the **current restaurant**.
+
+---
+
+## Updating Menu Items
+
+Restaurant staff should be able to edit existing menu items.
+
+The edit form should allow updating:
+
+- Item name
+- Price
+- Availability status
+
+Updating menu items helps restaurants keep their menu accurate when prices change or when dishes are temporarily unavailable.
+
+The system should validate all required fields before saving the updated information.
+
+---
+
+## Deleting Menu Items
+
+Restaurant staff should be able to remove menu items that are no longer offered.
+
+Deleting a menu item should remove it from the restaurant's menu so customers cannot order it anymore.
+
+However, deletion should only apply to items belonging to the **restaurant of the logged-in staff member**.
+
+This prevents unauthorized modification of another restaurant's menu.
+
+---
+
+## Availability Control
+
+Each menu item should have an **availability status**.
+
+Possible states include:
+
+- Available
+- Unavailable
+
+If an item is marked as unavailable:
+
+- It should remain stored in the system
+- It should not appear as orderable for customers
+
+This allows restaurants to temporarily disable items without deleting them.
+
+---
+
+## Access Control
+
+Menu management features must only be accessible to users with the role **restaurant_staff**.
+
+Other roles such as:
+
+- Admin
+- Delivery partner
+- Customer
+
+should not have permission to create, edit, or delete menu items.
+
+All menu management routes must verify that the logged-in user has the **restaurant_staff role** before allowing access.
+
+---
+
+## Template Organization
+
+Menu management templates should be placed inside the **restaurant templates directory**.
+
+Typical templates include:
+
+- Menu listing page
+- Add menu item form
+- Edit menu item form
+
+All templates should extend the **base layout template** to ensure consistent navigation and design across the application.
+
+---
+
+## Validation Rules
+
+Basic validation must be applied when creating or updating menu items.
+
+Examples include:
+
+- Item name must not be empty
+- Price must not be empty
+- Price must be a valid numeric value
+- Availability must be specified
+
+Clear error messages should be shown if validation fails.
+
+---
+
+## Expected Outcome
+
+After completing this task:
+
+- Restaurant staff will be able to **create menu items**.
+- They will be able to **set prices and availability**.
+- They will be able to **view all menu items belonging to their restaurant**.
+- They will be able to **update menu items** when needed.
+- They will be able to **delete menu items** that are no longer offered.
+
+This feature enables restaurants to **maintain an accurate and dynamic menu**, ensuring that customers always see the correct list of available food items.
+
+---
+
+## Next Task
+
+The next task focuses on **Customer Dashboard Features**, where customers will be able to:
+
+- View nearby restaurants
+- Explore restaurant menus
+- View their profile details

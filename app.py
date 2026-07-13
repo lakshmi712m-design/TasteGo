@@ -1,70 +1,57 @@
-from flask import Flask, render_template,request,url_for,redirect
-from extensions import db
-from models import User, Restaurant, Order, Menu, DeliveryPartner, ConnectionTest
-app = Flask(__name__)
+"""
+Flask application factory / entry point.
+Creates the app instance, loads config, initializes extensions, registers routes.
+"""
+from pathlib import Path
+from datetime import datetime
 
-app.config['SQLALCHEMY_DATABASE_URI'] = \
-    'mysql+mysqlconnector://TasteGo_user:TasteGo@localhost/tastego_db'
+from flask import Flask
 
-app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-app.config['SECRET_KEY'] = 'TasteGo'
+from config import Config
+# extensions initialized here when added in later tasks
+from routes.admin import admin_bp
+from routes.auth import auth_bp
+from routes.customer import customer_bp
+from routes.main import main_bp
+from routes.restaurant import restaurant_bp
 
-db.init_app(app)
+from dotenv import load_dotenv
 
-with app.app_context():
-    db.create_all()
-    print("Tables created successfully")
-
-@app.route('/')
-def home():
-    return render_template('home.html')
-
-
-
-@app.route('/login', methods=['GET', 'POST'])
-def login():
-
-    if request.method == 'POST':
-
-        email = request.form['email']
-        password = request.form['password']
-
-        user = User.query.filter_by(
-            email=email,
-            password=password
-        ).first()
-
-        if user:
-            return redirect(url_for('home'))
-
-        return "Invalid Email or Password"
-
-    return render_template('login.html')
+load_dotenv()
+# Database: routes use config.get_connection(current_app.config)
 
 
-@app.route('/register', methods=['GET', 'POST'])
-def register():
+def create_app(config_class=Config):
+    """Create and configure the Flask application."""
+    app = Flask(
+        __name__,
+        template_folder="templates",
+        static_folder="static",
+        static_url_path="/static",
+    )
+    app.config.from_object(config_class)
 
-    if request.method == 'POST':
+    # Ensure we're using project root for templates/static
+    root = Path(__file__).resolve().parent
+    app.template_folder = str(root / "templates")
+    app.static_folder = str(root / "static")
 
-        name = request.form['name']
-        email = request.form['email']
-        password = request.form['password']
-        role=request.form['role']
+    # Register blueprints
+    app.register_blueprint(main_bp)
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(admin_bp)
+    app.register_blueprint(restaurant_bp)
+    app.register_blueprint(customer_bp)
 
-        user = User(
-            name=name,
-            email=email,
-            password=password,
-            role=role
-        )
+    @app.context_processor
+    def inject_now():
+        return {"now": datetime.utcnow}
 
-        db.session.add(user)
-        db.session.commit()
+    return app
 
-        return redirect(url_for('home'))
 
-    return render_template('register.html')
+app = create_app()
 
-if __name__ == '__main__':
-    app.run(debug=True)
+
+if __name__ == "__main__":
+    app.run(debug=app.config.get("DEBUG", True), port=5001)

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>{{ title }}</h1>
+  <p class="lead">
+    <a href="{{ url_for('admin.dashboard') }}">Back to Admin Dashboard</a>
+    &nbsp;|&nbsp;
+    <a href="{{ url_for('admin.restaurant_add') }}">Add restaurant</a>
+  </p>
+</section>
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Address</th>
+        <th>Location</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in restaurants %}
+      <tr>
+        <td>{{ r.name }}</td>
+        <td>{{ r.address or '-' }}</td>
+        <td>{{ r.location or '-' }}</td>
+        <td>{{ r.status }}</td>
+        <td class="table-actions">
+          <a href="{{ url_for('admin.restaurant_edit', restaurant_id=r.id) }}">Edit</a>
+          {% if r.status == 'active' %}
+          <form method="post" action="{{ url_for('admin.restaurant_toggle_status', restaurant_id=r.id) }}" class="inline-form">
+            <input type="hidden" name="status" value="inactive">
+            <button type="submit" class="btn-link">Deactivate</button>
+          </form>
+          {% else %}
+          <form method="post" action="{{ url_for('admin.restaurant_toggle_status', restaurant_id=r.id) }}" class="inline-form">
+            <input type="hidden" name="status" value="active">
+            <button type="submit" class="btn-link">Activate</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">No restaurants found. <a href="{{ url_for('admin.restaurant_add') }}">Add one</a>.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

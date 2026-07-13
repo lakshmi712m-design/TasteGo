@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>{{ title }}</h1>
+  <p class="lead">
+    <a href="{{ url_for('admin.dashboard') }}">Back to Admin Dashboard</a>
+    &nbsp;|&nbsp;
+    <a href="{{ url_for('admin.delivery_partner_add') }}">Add delivery partner</a>
+  </p>
+</section>
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Delivery area</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for dp in delivery_partners %}
+      <tr>
+        <td>{{ dp.name }}</td>
+        <td>{{ dp.email or '-' }}</td>
+        <td>{{ dp.delivery_area or '-' }}</td>
+        <td>{{ dp.status }}</td>
+        <td class="table-actions">
+          <a href="{{ url_for('admin.delivery_partner_edit', dp_id=dp.id) }}">Edit</a>
+          {% if dp.status == 'active' %}
+          <form method="post" action="{{ url_for('admin.delivery_partner_toggle_status', dp_id=dp.id) }}" class="inline-form">
+            <input type="hidden" name="status" value="inactive">
+            <button type="submit" class="btn-link">Deactivate</button>
+          </form>
+          {% else %}
+          <form method="post" action="{{ url_for('admin.delivery_partner_toggle_status', dp_id=dp.id) }}" class="inline-form">
+            <input type="hidden" name="status" value="active">
+            <button type="submit" class="btn-link">Activate</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">No delivery partners found. <a href="{{ url_for('admin.delivery_partner_add') }}">Add one</a>.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>{{ restaurant.name }}</h1>
+  <p class="lead">
+    {% if restaurant.address %}{{ restaurant.address }}{% endif %}
+    {% if restaurant.location %} · {{ restaurant.location }}{% endif %}
+  </p>
+  <p>
+    <a href="{{ url_for('customer.dashboard') }}">← Back to Restaurants</a>
+    &nbsp;|&nbsp;
+    <a href="{{ url_for('customer.cart_view') }}">Cart</a>
+  </p>
+</section>
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Price</th>
+        <th>Availability</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in menu_items %}
+      <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.price }}</td>
+        <td>
+          {% if item.is_available %}
+            <span class="badge badge-available">Available</span>
+          {% else %}
+            <span class="badge badge-unavailable">Unavailable</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if item.is_available %}
+          <form method="post" action="{{ url_for('customer.cart_add') }}" class="inline-form">
+            <input type="hidden" name="menu_item_id" value="{{ item.id }}">
+            <input type="hidden" name="restaurant_id" value="{{ restaurant.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-primary">Add to cart</button>
+          </form>
+          {% else %}
+            —
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">No menu items.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

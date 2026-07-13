@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="form-card">
+  <h1>{{ title }}</h1>
+  <p class="lead text-muted">Email and password cannot be changed here. The delivery partner logs in with their existing credentials.</p>
+  <form method="post" action="{{ url_for('admin.delivery_partner_edit', dp_id=delivery_partner.id) }}" novalidate>
+    <div class="form-group">
+      <label>Email (read-only)</label>
+      <input type="text" value="{{ delivery_partner.email or '-' }}" disabled class="input-readonly">
+    </div>
+    <div class="form-group">
+      <label for="name">Name *</label>
+      <input type="text" id="name" name="name" value="{{ delivery_partner.name if delivery_partner else '' }}" required>
+    </div>
+    <div class="form-group">
+      <label for="delivery_area">Delivery area *</label>
+      <input type="text" id="delivery_area" name="delivery_area" value="{{ delivery_partner.delivery_area if delivery_partner else '' }}" required>
+    </div>
+    <div class="form-group">
+      <label for="status">Status *</label>
+      <select id="status" name="status" required>
+        <option value="active" {% if delivery_partner.status == 'active' %}selected{% endif %}>Active</option>
+        <option value="inactive" {% if delivery_partner.status == 'inactive' %}selected{% endif %}>Inactive</option>
+      </select>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Save</button>
+      <a href="{{ url_for('admin.delivery_partners_list') }}" class="btn btn-outline">Cancel</a>
+    </div>
+  </form>
+  <p class="form-footer"><a href="{{ url_for('admin.delivery_partners_list') }}">Back to Delivery Partners</a></p>
+</div>
+{% endblock %}

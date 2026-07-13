@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>{{ title }}</h1>
+  <p class="lead">
+    <a href="{{ url_for('restaurant.dashboard') }}">Back to Dashboard</a>
+    &nbsp;|&nbsp;
+    <a href="{{ url_for('restaurant.menu_item_add') }}">Add menu item</a>
+  </p>
+</section>
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Item name</th>
+        <th>Price</th>
+        <th>Availability</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in menu_items %}
+      <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.price }}</td>
+        <td>{{ 'Available' if item.is_available else 'Unavailable' }}</td>
+        <td class="table-actions">
+          <a href="{{ url_for('restaurant.menu_item_edit', item_id=item.id) }}">Edit</a>
+          <form method="post" action="{{ url_for('restaurant.menu_item_delete', item_id=item.id) }}" class="inline-form">
+            <button type="submit" class="btn-link" onclick="return confirm('Delete this menu item?');">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">No menu items yet. <a href="{{ url_for('restaurant.menu_item_add') }}">Add one</a>.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

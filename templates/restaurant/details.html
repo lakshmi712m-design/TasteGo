@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>{{ title }}</h1>
+  <p class="lead"><a href="{{ url_for('restaurant.dashboard') }}">Back to Dashboard</a></p>
+</section>
+<div class="card" style="max-width: 500px; padding: 1.5rem;">
+  <p><strong>Name:</strong> {{ restaurant.name }}</p>
+  <p><strong>Address:</strong> {{ restaurant.address or '-' }}</p>
+  <p><strong>Location:</strong> {{ restaurant.location or '-' }}</p>
+  <p><strong>Status:</strong> {{ restaurant.status }}</p>
+  <p class="lead text-muted" style="margin-top: 1rem;">Details are read-only. Contact admin to update.</p>
+</div>
+{% endblock %}
